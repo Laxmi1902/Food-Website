@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cart - Zaika Verse</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff8f0;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      background-color: #03454b;
+      color: white;
+      padding: 10px 20px;
+    }
+    .container h1 {
+      margin: 0;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    .navbar li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 5px 10px;
+    }
+    .navbar .reservation {
+      background-color: #f77f00;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    .content {
+      text-align: center;
+      padding: 30px 15px 10px;
+    }
+    .cart-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      border-bottom: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+    table th {
+      background-color: #03454b;
+      color: white;
+    }
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      padding-top: 10px;
+    }
+    button {
+      padding: 5px 10px;
+      background-color: #f77f00;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .empty-msg {
+      text-align: center;
+      font-size: 18px;
+      padding: 40px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Zaika Verse</h1>
+    <div class="navbar">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="menu.html">MENU</a></li>
+        <li><a href="cart.html">CART</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+        <li><a class="reservation" href="reservation.html">RESERVATION</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content">
+    <h3>Your Cart</h3>
+    <p>Items added to your order appear below.</p>
+  </div>
+
+  <div class="cart-container" id="cartContainer">
+    <!-- Cart Table will be inserted here -->
+  </div>
+
+  <script>
+    const cartContainer = document.getElementById('cartContainer');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<div class="empty-msg">Your cart is empty.</div>';
+        return;
+      }
+
+      let html = `
+        <table>
+          <tr>
+            <th>Dish</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+          </tr>
+      `;
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        html += `
+          <tr>
+            <td>${item.name}</td>
+            <td>₹${item.price}</td>
+            <td>
+              <button onclick="changeQty(${index}, -1)">-</button>
+              ${item.qty}
+              <button onclick="changeQty(${index}, 1)">+</button>
+            </td>
+            <td>₹${subtotal}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+          </tr>
+        `;
+      });
+
+      html += `
+        </table>
+        <div class="total">Total: ₹${total}</div>
+        <button style="margin-top: 20px;" onclick="placeOrder()">Place My Order</button>
+      `;
+      cartContainer.innerHTML = html;
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add some items before placing an order.");
+        return;
+      }
+
+      alert("🎉 Your order has been placed successfully!\nThank you for choosing Zaika Verse.");
+      localStorage.removeItem('cart');
+      cart = [];
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

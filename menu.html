@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Menu - Zaika Verse</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff8f0;
+    }
+    .container {
+      background-color: #03454b;
+      color: white;
+      padding: 10px 20px;
+    }
+    .container h1 { margin: 0; }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    .navbar li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 5px 10px;
+    }
+    .navbar .reservation {
+      background-color: #f77f00;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    .content {
+      text-align: center;
+      padding: 30px 15px 10px;
+    }
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-buttons button {
+      padding: 10px 15px;
+      border: none;
+      background-color: #03454b;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .dish {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+    }
+    .dish-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .dish h4 {
+      margin: 10px 0 5px;
+    }
+    .dish p {
+      margin: 0;
+      color: #444;
+    }
+    .dish button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      background-color: #f77f00;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Zaika Verse</h1>
+    <div class="navbar">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="menu.html">MENU</a></li>
+        <li><a href="cart.html">CART</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+        <li><a class="reservation" href="reservation.html">RESERVATION</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content">
+    <h3>Our Menu</h3>
+    <p>Explore a variety of dishes — from spicy starters to sweet endings!</p>
+    <div class="filter-buttons">
+      <button onclick="filterMenu('all')">All</button>
+      <button onclick="filterMenu('north')">North Indian</button>
+      <button onclick="filterMenu('south')">South Indian</button>
+      <button onclick="filterMenu('fast')">Fast Food</button>
+    </div>
+  </div>
+
+  <div class="menu" id="menuContainer"></div>
+
+  <script>
+    const dishes = [
+      { name: 'Paneer Butter Masala', price: 180, category: 'north', image: 'images/Paneer Butter Masala.jpg' },
+      { name: 'Dal Makhani', price: 150, category: 'north', image: 'images/Dal Makhani.jpg' },
+      { name: 'Butter Naan', price: 40, category: 'north', image: 'images/Butter Naan.jpg' },
+      { name: 'Shahi Paneer', price: 170, category: 'north', image: 'images/Shahi Paneer.jpg' },
+      { name: 'Chole Bhature', price: 100, category: 'north', image: 'images/Chole Bhature.jpg' },
+      { name: 'Kadhai Paneer', price: 160, category: 'north', image: 'images/Kadhai Paneer.jpg' },
+      { name: 'Rajma Chawal', price: 110, category: 'north', image: 'images/Rajma Chawal.jpg' },
+      { name: 'Tandoori Roti', price: 20, category: 'north', image: 'images/Tandoori Roti.jpg' },
+      { name: 'Aloo Paratha', price: 60, category: 'north', image: 'images/Aloo Paratha.jpg' },
+
+      { name: 'Masala Dosa', price: 90, category: 'south', image: 'images/Masala Dosa.jpg' },
+      { name: 'Idli Sambar', price: 70, category: 'south', image: 'images/Idli Sambar.jpg' },
+      { name: 'Medu Vada', price: 60, category: 'south', image: 'images/Medu Vada.jpg' },
+      { name: 'Uttapam', price: 80, category: 'south', image: 'images/Uttapam.jpg' },
+      { name: 'Rava Dosa', price: 85, category: 'south', image: 'images/Rava Dosa.jpg' },
+      { name: 'Pongal', price: 75, category: 'south', image: 'images/Pongal.jpg' },
+      { name: 'Filter Coffee', price: 40, category: 'south', image: 'images/Filter Coffee.jpg' },
+      { name: 'Lemon Rice', price: 80, category: 'south', image: 'images/Lemon Rice.jpg' },
+
+      { name: 'Veg Burger', price: 60, category: 'fast', image: 'images/Veg Burger.jpg' },
+      { name: 'French Fries', price: 50, category: 'fast', image: 'images/French Fries.jpg' },
+      { name: 'Cheese Pizza', price: 120, category: 'fast', image: 'images/Cheese Pizza.jpg' },
+      { name: 'Paneer Roll', price: 90, category: 'fast', image: 'images/Paneer Roll.jpg' },
+      { name: 'Chowmein', price: 100, category: 'fast', image: 'images/Chowmein.jpg' },
+      { name: 'Manchurian', price: 110, category: 'fast', image: 'images/Manchurian.jpg' },
+      { name: 'Momos', price: 70, category: 'fast', image: 'images/Momos.jpg' },
+      { name: 'ColdCoffee', price: 60, category: 'fast', image: 'images/ColdCoffee.jpg' }
+    ];
+
+    const menuContainer = document.getElementById('menuContainer');
+
+    function displayMenu(filteredDishes) {
+      menuContainer.innerHTML = '';
+      filteredDishes.forEach(dish => {
+        const dishCard = document.createElement('div');
+        dishCard.className = 'dish';
+        dishCard.innerHTML = `
+          <img src="${dish.image}" alt="${dish.name}" class="dish-img">
+          <h4>${dish.name}</h4>
+          <p>₹${dish.price}</p>
+          <button onclick="addToCart('${dish.name}', ${dish.price})">Add to Cart</button>
+        `;
+        menuContainer.appendChild(dishCard);
+      });
+    }
+
+    function filterMenu(category) {
+      if (category === 'all') {
+        displayMenu(dishes);
+      } else {
+        const filtered = dishes.filter(d => d.category === category);
+        displayMenu(filtered);
+      }
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const index = cart.findIndex(item => item.name === name);
+      if (index !== -1) {
+        cart[index].qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    }
+    displayMenu(dishes);
+  </script>
+</body>
+</html>

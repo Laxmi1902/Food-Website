@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - Zaika Verse</title>
+  <style>
+    * {
+      margin: 30;
+      padding: 10;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+              url('food.jpg') center center fixed;
+    background-size: cover;
+     color: #fff;
+    min-height: 100vh;
+    }
+    .navbar {
+    width: 100%;
+   background:#03454b;
+
+    backdrop-filter: blur(10px);
+    padding: 36px 0;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    }
+    .navbar ul {
+      display: flex;
+      justify-content: center;
+      gap:40px;
+      list-style: none;
+    }
+
+    .navbar li a {
+      color:#fff;
+    }
+
+    .navbar li a:hover {
+      color: #ffb347;
+    }
+
+    .about-section {
+    max-width: 900px;
+    margin: 80px auto;
+    background: rgba(180, 220, 230, 0.85); 
+    padding: 40px 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: #333;
+    }
+
+    .about-section h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .about-section p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-style: italic;
+      font-size: 20px;
+      color: #888;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .about-section {
+        margin: 40px 20px;
+        padding: 40px 20px;
+      }
+
+      .about-section h1 {
+        font-size: 28px;
+      }
+
+      .about-section p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="cart.html">CART</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+      <li><a href="reservation.html">RESERVATION</a></li>
+    </ul>
+  </div>
+
+  <div class="about-section">
+    <h1>About Zaika Verse</h1>
+    <p>Zaika Verse isn’t just a restaurant – it’s a crafted experience. From age-old traditions to modern interpretations, every dish tells a story of culture, care, and creativity.</p>
+    <p>We blend authentic Indian essence with global inspirations to serve you something that feels both familiar and new.</p>
+    <p class="tagline">“Flavors you’ll remember, stories you’ll crave.”</p>
+  </div>
+
+</body>
+</html>
