@@ -5,44 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>About - Zaika Verse</title>
   <style>
-    * {
-      margin: 30;
-      padding: 10;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
     body {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-              url('food.jpg') center center fixed;
-    background-size: cover;
-     color: #fff;
-    min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff8f0;
+      margin: 0;
+      padding: 0;
+    background: linear-gradient(135deg, #03454b, #d1b29e);
+    }
+  
+    .container {
+      background-color: #03454b;
+      color: white; 
+      padding: 10px 20px;
+    }
+    .container h1 {
+      margin: 0;
     }
     .navbar {
     width: 100%;
    background:#03454b;
-
-    backdrop-filter: blur(10px);
-    padding: 36px 0;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    padding:  0;
+    
     position: sticky;
     top: 0;
     z-index: 100;
     }
+    
     .navbar ul {
       display: flex;
       justify-content: center;
       gap:40px;
       list-style: none;
     }
-
-    .navbar li a {
-      color:#fff;
+    .navbar ul li a{
+    text-decoration: none;
+    color: #fff;
+    padding: 4px;
+    }
+    .navbar ul li a:hover {
+      color: #03454b;
+      background:orangered;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
     }
 
-    .navbar li a:hover {
-      color: #ffb347;
+  
+   .navbar .reservation{
+    padding: 8px;
+    background-color: orangered;
+   }
+    
+    
+    .navbar li a.reservation:hover {
+      background-color: #ff9e33;
+      
     }
+    
 
     .about-section {
     max-width: 900px;
@@ -97,17 +116,20 @@
   </style>
 </head>
 <body>
-  <div class="navbar">
+  <div class="container">
+    <h1>Zaika Verse</h1>
+     <div class="navbar">
     <ul>
       <li><a href="index.html">HOME</a></li>
       <li><a href="about.html">ABOUT</a></li>
       <li><a href="menu.html">MENU</a></li>
       <li><a href="cart.html">CART</a></li>
       <li><a href="contact.html">CONTACT</a></li>
+      <li><a href="login.html">LOGIN</a></li>
       <li><a href="reservation.html">RESERVATION</a></li>
     </ul>
+    </div>
   </div>
-
   <div class="about-section">
     <h1>About Zaika Verse</h1>
     <p>Zaika Verse isn’t just a restaurant – it’s a crafted experience. From age-old traditions to modern interpretations, every dish tells a story of culture, care, and creativity.</p>

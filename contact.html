@@ -7,10 +7,7 @@
     body {
       margin: 0;
       font-family: 'Segoe UI', sans-serif;
-      background-color: #fff8f0;
-      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-              url('food.jpg') center center fixed;
-    background-size: cover;
+      background: linear-gradient(135deg, #03454b, #d1b29e);
     }
 
     .container {
@@ -39,7 +36,19 @@
       font-weight: bold;
       padding: 5px 10px;
     }
-
+    .navbar ul li a{
+    text-decoration: none;
+    color: #fff;
+    padding: 4px;
+    
+    }
+    .navbar ul li a:hover {
+      color: #03454b;
+      background:orangered;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
     .navbar .reservation {
       background-color: #f77f00;
       padding: 5px 10px;
@@ -94,6 +103,7 @@
         <li><a href="menu.html">MENU</a></li>
         <li><a href="cart.html">CART</a></li>
         <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="login.html">LOGIN</a></li>
         <li><a class="reservation" href="reservation.html">RESERVATION</a></li>
       </ul>
     </div>

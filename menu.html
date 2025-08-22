@@ -9,13 +9,16 @@
       margin: 0;
       padding: 0;
       background-color: #fff8f0;
+      
     }
     .container {
       background-color: #03454b;
       color: white;
       padding: 10px 20px;
     }
-    .container h1 { margin: 0; }
+    .container h1 { 
+      margin: 0;
+     }
     .navbar ul {
       list-style: none;
       display: flex;
@@ -23,6 +26,19 @@
       gap: 20px;
       padding: 0;
       flex-wrap: wrap;
+    }
+    .navbar ul li a{
+    text-decoration: none;
+    color: #fff;
+    padding: 4px;
+    
+    }
+    .navbar ul li a:hover {
+      color: #03454b;
+      background:orangered;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
     }
     .navbar li a {
       text-decoration: none;
@@ -104,6 +120,7 @@
         <li><a href="menu.html">MENU</a></li>
         <li><a href="cart.html">CART</a></li>
         <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="login.html">LOGIN</a></li>
         <li><a class="reservation" href="reservation.html">RESERVATION</a></li>
       </ul>
     </div>
